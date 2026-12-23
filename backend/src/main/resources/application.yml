@@ -1,0 +1,14 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: twiggy
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/twiggy}
+    username: ${DB_USER:twiggy}
+    password: ${DB_PASSWORD:twiggy}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
