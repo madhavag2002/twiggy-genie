@@ -17,3 +17,8 @@ spring:
         order_inserts: true
         jdbc:
           batch_size: 100   # send 100 rows at a time
+
+twiggy:
+  jwt:
+    secret: ${JWT_SECRET:}
+    days: 7
