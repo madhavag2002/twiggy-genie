@@ -12,3 +12,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: update
+    properties:
+      hibernate:
+        order_inserts: true
+        jdbc:
+          batch_size: 100   # send 100 rows at a time
