@@ -90,7 +90,7 @@ public class CartService {
         cart.deleteAll(cart.findCart(userId));
     }
 
-    private CartResponse view(User user, List<String> avoidAllergens) {
+    public CartResponse view(User user, List<String> avoidAllergens) {
         List<CartItem> items = cart.findCart(user.getId());
         if (items.isEmpty()) {
             return new CartResponse("", "", List.of(), 0, 0);
@@ -111,7 +111,18 @@ public class CartService {
                 lines.stream().mapToInt(CartLine::lineTotal).sum(), prep + travel);
     }
 
-    private User lock(UUID userId) {
+    /** Checks the whole cart again, because the profile may have changed since the dishes were added. */
+    public List<CartItem> checkCart(User user, List<String> avoidAllergens) {
+        List<CartItem> items = cart.findCart(user.getId());
+        if (items.isEmpty()) {
+            throw conflict("CART_EMPTY", "Add a dish first");
+        }
+        checkRestaurant(user, items.getFirst().getDish().getRestaurant());
+        items.forEach(i -> checkDish(user, avoidAllergens, i.getDish()));
+        return items;
+    }
+
+    public User lock(UUID userId) {
         return users.findByIdForUpdate(userId).orElseThrow(() ->
                 new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Log in again"));
     }
@@ -141,7 +152,7 @@ public class CartService {
         });
     }
 
-    private static ApiException conflict(String code, String message) {
+    static ApiException conflict(String code, String message) {
         return new ApiException(HttpStatus.CONFLICT, code, message);
     }
 }

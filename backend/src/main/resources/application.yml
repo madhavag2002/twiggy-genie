@@ -22,3 +22,8 @@ twiggy:
   jwt:
     secret: ${JWT_SECRET:}
     days: 7
+  order:
+    confirmation-minutes: 10
+    high-value: 2000
+    # seconds until ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED
+    stage-seconds: "15,45,120,240"
