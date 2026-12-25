@@ -117,7 +117,7 @@ public class CatalogService {
     }
 
     /** Allergens mentioned in chat are added to the profile's. They can never remove one. */
-    private static Set<String> avoid(User user, Collection<String> extra) {
+    static Set<String> avoid(User user, Collection<String> extra) {
         Set<String> all = new TreeSet<>(user.getAllergens());
         all.addAll(Allergens.normalise(extra));
         return all;
