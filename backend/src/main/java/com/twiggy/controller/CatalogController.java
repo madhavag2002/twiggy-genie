@@ -40,6 +40,6 @@ public class CatalogController {
 
     @GetMapping("/{id}/menu")
     public MenuResponse menu(@PathVariable("id") String id) {
-        return catalog.menu(currentUser.get(), id);
+        return catalog.menu(currentUser.get(), id, null);
     }
 }

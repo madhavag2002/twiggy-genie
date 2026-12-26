@@ -97,13 +97,13 @@ public class CatalogService {
     }
 
     /** The full menu. Dishes the user may not have are marked allowed=false, with the reason. */
-    public MenuResponse menu(User user, String restaurantId) {
+    public MenuResponse menu(User user, String restaurantId, List<String> avoidAllergens) {
         List<Dish> menu = menus.get(restaurantId.trim().toUpperCase(Locale.ROOT));
         if (menu == null) {
             throw new ApiException(HttpStatus.NOT_FOUND, "RESTAURANT_NOT_FOUND", "No restaurant with that id");
         }
         Restaurant r = menu.getFirst().getRestaurant();
-        Set<String> avoid = avoid(user, null);
+        Set<String> avoid = avoid(user, avoidAllergens);
         return new MenuResponse(r.getId(), r.getName(), r.getCity(), r.getCuisine(), r.isOpen(),
                 menu.stream().map(d -> view(user, avoid, d)).toList());
     }
