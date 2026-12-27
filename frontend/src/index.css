@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mukta", system-ui, sans-serif;
+  --font-display: "Baloo 2", "Mukta", sans-serif;
+  --color-haldi: #f7b81a;     /* turmeric: brand and the cart side */
+  --color-brinjal: #3a1540;   /* text and main buttons */
+  --color-leaf: #17693a;      /* yes, done */
+  --color-chilli: #b4231a;    /* errors */
+  --color-mist: #f3eff5;      /* quiet backgrounds */
+}
+
+body {
+  @apply bg-white font-sans text-brinjal;
+}
+
+button {
+  @apply cursor-pointer disabled:cursor-not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brinjal);
+  outline-offset: 2px;
+}
+
+/* The torn edge of a restaurant bill. */
+.bill {
+  --tooth: 12px;
+  padding-bottom: calc(var(--tooth) + 1.25rem);
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) / 2) no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
