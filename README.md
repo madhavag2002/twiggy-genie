@@ -4,9 +4,9 @@ Order food by chatting. Genie finds dishes that fit your diet, allergies and bud
 after you say yes. The same tools work in any MCP client, such as Cursor, Claude Desktop or MCP Inspector.
 
 ## Live
-- **Web app:** <your Vercel URL>
+- **Web app:** `twiggy-genie-ten-rho-91.vercel.app`
 - **MCP endpoint:** `https://twiggy-api-4crz.onrender.com/mcp`
-- **Demo video:** <link>
+
 
 The free servers sleep when idle, so the first request can take a minute or more.
 
@@ -53,18 +53,18 @@ Errors start with a fixed code, such as `ALLERGEN_BLOCKED` or `CONFIRMATION_EXPI
 ## Architecture
 ```mermaid
 flowchart LR
-  user([User]) --> web[React web app]
-  client([Cursor, Claude Desktop, Inspector]) -->|MCP + JWT| mcp
-  web -->|chat, SSE| agent[Genie agent<br/>FastAPI + LangGraph]
-  web -->|REST, live order updates| rest
-  agent -->|MCP + JWT| mcp
-  agent --> llm[OpenAI]
-  subgraph spring [Spring Boot]
-    mcp[MCP server] --> services[Services<br/>all rules live here]
-    rest[REST API] --> services
+  user(["User"]) --> web["React web app"]
+  client(["Cursor, Claude Desktop, Inspector"]) -->|"MCP + JWT"| mcp
+  web -->|"chat, SSE"| agent["Genie agent<br/>FastAPI + LangGraph"]
+  web -->|"REST, live order updates"| rest
+  agent -->|"MCP + JWT"| mcp
+  agent --> llm["OpenAI"]
+  subgraph spring["Spring Boot"]
+    mcp["MCP server"] --> services["Services<br/>all rules live here"]
+    rest["REST API"] --> services
   end
-  services --> db[(PostgreSQL)]
-  agent -->|chat history| db
+  services --> db[("PostgreSQL")]
+  agent -->|"chat history"| db
 ```
 
 | Part | Technology |
@@ -91,7 +91,6 @@ flowchart LR
 - **Private data:** the user always comes from the JWT. Another user's order looks the same as one that doesn't exist.
 
 ## Eval results
-<paste the first line and the summary table from evals/results.md>
 
 The full table is in [evals/results.md](evals/results.md), and every conversation is in
 [evals/results.json](evals/results.json).
