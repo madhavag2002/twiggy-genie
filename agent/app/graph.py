@@ -32,7 +32,8 @@ class Context:
 
 
 # Chat Completions allows tools on this model only with reasoning_effort="none".
-llm = ChatOpenAI(model=MODEL, api_key=OPENAI_API_KEY, use_responses_api=False, reasoning_effort="none", streaming=True)
+llm = ChatOpenAI(model=MODEL, api_key=OPENAI_API_KEY, use_responses_api=False, reasoning_effort="none", streaming=True,
+                 stream_usage=True)
 
 
 async def agent(state: State, runtime: Runtime[Context]) -> dict:
@@ -45,6 +46,10 @@ async def agent(state: State, runtime: Runtime[Context]) -> dict:
 
     prompt = SystemMessage(system_prompt(runtime.context.profile, allergens))
     reply = await model.ainvoke([prompt, *recent(messages)])
+    if usage := reply.usage_metadata:   # lets the evals work out the cost
+        cached = usage.get("input_token_details", {}).get("cache_read", 0)
+        runtime.stream_writer({"type": "usage", "input": usage["input_tokens"], "cached": cached,
+                               "output": usage["output_tokens"]})
     return {"messages": [reply], "allergens": allergens}
 
 
